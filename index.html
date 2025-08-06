@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 450px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"],
+    input[type="date"], select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+    .gender-group {
+      margin: 6px 0 12px;
+    }
+    .gender-group input {
+      margin-right: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="registrationForm" novalidate>
+    <h2>Student Registration</h2>
+
+    <label>Name:</label>
+    <input type="text" id="name" required />
+    <div class="error" id="nameError"></div>
+
+    <label>Email:</label>
+    <input type="email" id="email" required />
+    <div class="error" id="emailError"></div>
+
+    <label>Contact Number:</label>
+    <input type="tel" id="contact" maxlength="10" required />
+    <div class="error" id="contactError"></div>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob" required />
+    <div class="error" id="dobError"></div>
+
+    <label>Gender:</label>
+    <div class="gender-group">
+      <input type="radio" name="gender" value="Male" id="genderMale"> Male
+      <input type="radio" name="gender" value="Female" id="genderFemale"> Female
+      <input type="radio" name="gender" value="Other" id="genderOther"> Other
+    </div>
+    <div class="error" id="genderError"></div>
+
+    <label>Address:</label>
+    <textarea id="address" rows="3" required></textarea>
+    <div class="error" id="addressError"></div>
+
+    <label>Course:</label>
+    <select id="course">
+      <option value="">-- Select Course --</option>
+      <option value="BCA">BCA</option>
+      <option value="BBA">BBA</option>
+      <option value="B.Tech">B.Tech</option>
+      <option value="MCA">MCA</option>
+    </select>
+    <div class="error" id="courseError"></div>
+
+    <label>Password:</label>
+    <input type="password" id="password" required />
+    <div class="error" id="passwordError"></div>
+
+    <label>Confirm Password:</label>
+    <input type="password" id="confirmPassword" required />
+    <div class="error" id="confirmPasswordError"></div>
+
+    <button type="submit" id="submitBtn" disabled>Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const contact = document.getElementById('contact');
+    const dob = document.getElementById('dob');
+    const address = document.getElementById('address');
+    const course = document.getElementById('course');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const genderInputs = document.getElementsByName('gender');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const contactError = document.getElementById('contactError');
+    const dobError = document.getElementById('dobError');
+    const genderError = document.getElementById('genderError');
+    const addressError = document.getElementById('addressError');
+    const courseError = document.getElementById('courseError');
+    const passwordError = document.getElementById('passwordError');
+    const confirmPasswordError = document.getElementById('confirmPasswordError');
+
+    const validateName = () => {
+      if (name.value.trim().length < 3) {
+        nameError.textContent = "Name must be at least 3 characters.";
+        return false;
+      }
+      nameError.textContent = "";
+      return true;
+    };
+
+    const validateEmail = () => {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!regex.test(email.value)) {
+        emailError.textContent = "Enter a valid email.";
+        return false;
+      }
+      emailError.textContent = "";
+      return true;
+    };
+
+    const validateContact = () => {
+      const regex = /^[0-9]{10}$/;
+      if (!regex.test(contact.value)) {
+        contactError.textContent = "Enter 10-digit contact number.";
+        return false;
+      }
+      contactError.textContent = "";
+      return true;
+    };
+
+    const validateDOB = () => {
+      if (!dob.value) {
+        dobError.textContent = "Date of birth is required.";
+        return false;
+      }
+      dobError.textContent = "";
+      return true;
+    };
+
+    const validateGender = () => {
+      for (let g of genderInputs) {
+        if (g.checked) {
+          genderError.textContent = "";
+          return true;
+        }
+      }
+      genderError.textContent = "Please select gender.";
+      return false;
+    };
+
+    const validateAddress = () => {
+      if (address.value.trim().length < 5) {
+        addressError.textContent = "Enter a valid address.";
+        return false;
+      }
+      addressError.textContent = "";
+      return true;
+    };
+
+    const validateCourse = () => {
+      if (course.value === "") {
+        courseError.textContent = "Please select a course.";
+        return false;
+      }
+      courseError.textContent = "";
+      return true;
+    };
+
+    const validatePassword = () => {
+      if (password.value.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters.";
+        return false;
+      }
+      passwordError.textContent = "";
+      return true;
+    };
+
+    const validateConfirmPassword = () => {
+      if (confirmPassword.value !== password.value) {
+        confirmPasswordError.textContent = "Passwords do not match.";
+        return false;
+      }
+      confirmPasswordError.textContent = "";
+      return true;
+    };
+
+    const validateForm = () => {
+      const isValid = validateName() && validateEmail() && validateContact() &&
+        validateDOB() && validateGender() && validateAddress() &&
+        validateCourse() && validatePassword() && validateConfirmPassword();
+      submitBtn.disabled = !isValid;
+    };
+
+    form.addEventListener('input', validateForm);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert("Registration successful!");
+      form.reset();
+      submitBtn.disabled = true;
+    });
+  </script>
+
+</body>
+</html>
